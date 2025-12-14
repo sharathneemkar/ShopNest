@@ -1,0 +1,116 @@
+:root {
+  --accent:#2b7cff;
+  --bg:#f5f7fa;
+  --card:#fff;
+  --text:#222;
+  --muted:#777;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.header {
+  background:#fff;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.logo { font-size:22px; font-weight:bold; }
+.header input {
+  padding:8px;
+  width:200px;
+  border-radius:4px;
+  border:1px solid #ccc;
+}
+
+.banner {
+  text-align:center;
+  background:var(--accent);
+  color:white;
+  padding:20px 12px;
+  margin-top:10px;
+}
+.banner h2 { margin-bottom:6px; }
+
+.container {
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:15px;
+  padding:15px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.sidebar {
+  background:var(--card);
+  padding:15px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.06);
+}
+.sidebar h3 { margin-bottom:10px; }
+.sidebar ul li {
+  list-style:none;
+  padding:8px;
+  cursor:pointer;
+  border-radius:4px;
+  margin-bottom:6px;
+}
+.sidebar ul li.active {
+  background:var(--accent);
+  color:white;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(180px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:var(--card);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+  display:flex;
+  flex-direction:column;
+}
+.card img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+.card .info {
+  padding:12px;
+}
+.card .info h4 { margin-bottom:5px; }
+.card p { color:var(--muted); font-size:14px; }
+.card button {
+  background:var(--accent);
+  border:0;
+  color:white;
+  padding:8px;
+  cursor:pointer;
+  width:100%;
+  font-size:14px;
+  border-radius:0 0 8px 8px;
+}
+.card button:active { transform:translateY(1px); }
+
+.footer {
+  text-align:center;
+  padding:15px;
+  margin-top:20px;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .container { grid-template-columns:1fr; }
+  .header input { width:140px; }
+}
